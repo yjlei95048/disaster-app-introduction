@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防災易指通 APP</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background-color: #f4f7f7;
+}
+
+.header {
+  background: linear-gradient(90deg, #00897B, #26A69A);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.tabs {
+  display: flex;
+  background-color: #e0f2f1;
+  border-bottom: 2px solid #00897B;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background-color: #00897B;
+  color: white;
+  font-weight: bold;
+}
+
+iframe {
+  width: 100%;
+  height: calc(100vh - 180px);
+  border: none;
+}
+</style>
+
+<script>
+function loadPage(file, btn) {
+  document.getElementById("viewer").src = file;
+
+  var buttons = document.querySelectorAll(".tabs button");
+  buttons.forEach(function(b) {
+    b.classList.remove("active");
+  });
+
+  btn.classList.add("active");
+}
+</script>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>防災易指通 APP 展示平台</h1>
+</div>
+
+<div class="tabs">
+  <button class="active"
+    onclick="loadPage('ncdr_line.pdf', this)">
+    國家災害防救科技中心 LINE
+  </button>
+
+  <button
+    onclick="loadPage('ncdr_rain_helper.pdf', this)">
+    落雨小幫手
+  </button>
+
+  <button
+    onclick="loadPage('watch_township_alert.pdf', this)">
+    鄉鎮監測示警
+  </button>
+</div>
+
+<iframe id="viewer" src="ncdr_line.pdf"></iframe>
+
+</body>
+</html>
